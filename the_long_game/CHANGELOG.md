@@ -2,6 +2,70 @@
 
 ## Unreleased
 
+## 0.1.51 - 2026-12-12
+
+Nothing changes for parents or children: same pages, same lessons, same exams, same data.
+No database migration runs. This release reorganises the code behind the app.
+
+- Code structure (curriculum text, step 6 part 4, last part): the version 2 lessons (C01-C08 and
+  the 34 lessons of stages 2-5, with their wrong answers and short child titles) are now data
+  files too (`<id>.v2.toml`). All data files are named `<id>.v<N>.toml`. The two Python modules
+  that built version 2 from version 1 (`stage1_lessons.py`, about 230 lines, and most of
+  `later_lessons.py`, about 240 lines) are gone; `later_lessons.py` keeps only the register
+  order. The curriculum fingerprints for every chapter and exam are unchanged, so every word a
+  child sees is identical. All curriculum text now lives in `curriculum/data/`. No data or
+  migration changes.
+
+- Code structure (curriculum text, step 6 part 3): the five stage exams (E_S1 to E_S5, 41
+  questions) now live in TOML files under `curriculum/data/exams/`, and
+  `stage_exam_definitions.py` shrinks from about 980 to 90 lines of loading code. Chapter and
+  exam loading now builds a fresh definition on every call (only the parsed file is cached), as
+  the old Python functions did. The curriculum fingerprints for every exam are unchanged, so
+  every question and answer a child sees is identical. No data or migration changes.
+
+- Code structure (curriculum text, step 6 part 2): the text of all 50 chapters (C01-C50, as
+  first written) now lives in readable TOML files under `curriculum/data/chapters/`, one per
+  chapter, and the `stageN_chapters.py` files read them (about 3,700 lines of Python text
+  became 424 lines of loading code). The files are exactly what the codec writes, a test
+  checks that, and the curriculum fingerprints for every chapter and exam are unchanged, so
+  every word a child sees is identical. The later lesson versions and the exams still come
+  from Python and move in the next part. No data or migration changes.
+
+- Code structure (curriculum text, step 6 part 1): new `curriculum/definition_codec.py` turns a
+  chapter or exam definition into plain data, writes it as readable TOML (long text wrapped,
+  amounts kept as exact decimals) and rebuilds it through the definitions' own constructors,
+  so every validation rule still runs. Tests prove all 92 chapter and 5 exam definitions come
+  back identical (equal and with the same `repr`, which the curriculum fingerprints are built
+  from). Nothing reads these files yet; the text still comes from the Python modules, so the
+  app, pages and data are unchanged.
+
+- Code structure: `http/transport_routes.py` (2,000 lines) is split. The parent page
+  handlers moved to `parent_route_handlers.py`, the child page handlers to
+  `child_route_handlers.py`, and the shared session, CSRF and form helpers (plus
+  `ApplicationTransportConfig`) to `transport_support.py`. `build_routes` now only wires
+  them together. Handler code was moved as is. The route list, security checks and pages are
+  unchanged and no data or migration changes.
+
+- Code structure: `ui/child/child_ui.py` (4,180 lines) is split the same way as the parent
+  UI. Its data types moved to `child_ui_models.py`, the page object and stylesheet wiring to
+  `child_ui_page.py`, navigation, panel and card helpers to `child_ui_helpers.py`, and the
+  chapter card, stepper and story widgets to `child_chapter_widgets.py`. The service class
+  stays in `child_ui.py`. Code was moved as is. All pages are byte for byte unchanged and no
+  data or migration changes.
+
+- Code structure: `ui/parent/parent_ui.py` (4,250 lines) is split. Its data types moved to
+  `parent_ui_models.py`, the page object to `parent_ui_page.py`, investment forms to
+  `parent_investment_forms.py`, the dataset, backup, settings, mastery and demo panels to
+  `parent_panels.py`, and small label helpers to `parent_ui_labels.py`. The service class
+  stays in `parent_ui.py`. Code was moved as is. All pages are byte for byte unchanged and
+  no data or migration changes.
+
+- Code structure: the page stylesheets that lived inside Python strings in the parent and
+  child UI files now sit in `the_long_game_app/static/css/` as plain `.css` files and are
+  loaded by `ui/css_loader.py`. They are still inlined into each page, so every page is
+  byte for byte the same. `parent_ui.py` and `child_ui.py` are about 800 lines shorter.
+  No data or migration changes.
+
 ## 0.1.50 - 2026-12-12
 
 Nothing changes for parents or children: same pages, same lessons, same data.
