@@ -2,6 +2,36 @@
 
 ## Unreleased
 
+## 0.1.50 - 2026-12-12
+
+Nothing changes for parents or children: same pages, same lessons, same data.
+No database migration runs. This release reorganises the code behind the app.
+
+- Code structure: the last 25 app modules moved into folders inside `the_long_game_app`:
+  `http/` (all Starlette route and transport modules), `ui/` (shared page helpers),
+  `ui/parent/` and `ui/child/`. Only `http/` may import Starlette; an architecture test
+  now enforces this. The `static/` files stay where they were. Pages, routes and data
+  are unchanged and no migration runs.
+- Code structure: 44 more app modules moved into folders inside `the_long_game_app`:
+  `curriculum/` (stage chapters, lessons, exam definitions and registries), `chapters/`
+  (chapter runtime, authoring, progress, review and exams), `cycles/`, `investing/` and
+  `market/`. Imports use the new paths, for example
+  `the_long_game_app.curriculum.stage1_chapters`. Public names exported from
+  `the_long_game_app` are unchanged. Lessons, pages, routes and data are unchanged and
+  no migration runs.
+- Code structure: 13 app modules moved into folders inside `the_long_game_app`:
+  `auth/` (sign-in, permissions, parent password reset), `household/` (household
+  management, usernames, parent commands) and `demo/` (demo and validation household
+  helpers). Imports use the new paths, for example
+  `the_long_game_app.auth.authentication`. Public names exported from `the_long_game_app`
+  are unchanged. Pages, routes and data are unchanged and no migration runs.
+- Code structure: the type and value checks that were copied into 34 modules
+  (`_require_exact_type`, `_require_exact_tuple`, `_require_nonempty_string` in the app,
+  `_require_nonnegative_money` and `_require_nonnegative_units` in the core) now live in
+  `the_long_game_app.validation` and `the_long_game.validation`, with their own tests and
+  an architecture test that stops new copies. Behaviour and error messages are unchanged.
+  The checks in `exam.py` and `chapter_content.py` take a custom message and stay as they are.
+
 ## 0.1.49 - 2026-12-12
 
 Nothing changes for parents or children: same pages, same lessons, same data.
