@@ -2,6 +2,36 @@
 
 ## Unreleased
 
+## 0.1.49 - 2026-12-12
+
+Nothing changes for parents or children: same pages, same lessons, same data.
+No database migration runs. This release reorganises the code behind the app.
+
+- **If you set the app's `factory_module` option**, check it. It is empty by
+  default, and an empty option needs nothing. If it names
+  `the_long_game_app.builtin_factory`, change it to
+  `the_long_game_storage.builtin_factory:create_application` or clear it.
+
+- Code structure: PostgreSQL code moved from `the_long_game.persistence` into a new
+  package, `the_long_game_storage`, together with the built-in factory, demo seed,
+  demo projection recovery command and the database diagnostics checks. The core
+  package no longer imports the app, and the app no longer imports storage;
+  architecture tests enforce both. The default factory is now
+  `the_long_game_storage.builtin_factory:create_application`. The database schema,
+  migration IDs and app behaviour are unchanged. If you set the app's
+  `factory_module` option to the old built-in path, change it or clear it.
+
+- Repository tidy-up: removed four one-off GitHub milestone and roadmap scripts
+  (two were near-duplicates), moved the issue helper to `scripts/github/`, moved
+  an old session summary and finished plans to `docs/archive/`, added a
+  `docs/README.md` index, refreshed `docs/project-status.md` to 0.1.48, documented
+  the local setup in `CONTRIBUTING.md`, and removed placeholder `.gitkeep` files
+  from folders that have content. No app behaviour changes.
+- Tests: added safety-net snapshots of every parent and child page, a fingerprint of
+  every chapter and exam, the module list and the route table
+  (`tests/test_safety_net_snapshots.py`). They make later code moves provably
+  behaviour-neutral. No app behaviour changes.
+
 ## 0.1.48 - 2026-11-18
 
 - **Children with the same name can be told apart.** If two children in a household show the
